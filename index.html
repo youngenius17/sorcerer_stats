@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorcerer Battlegrounds | News & Gameplay</title>
+    <meta name="description"
+        content="The ultimate destination for Sorcerer Battlegrounds clips, news, and epic gameplay highlights.">
+    <!-- Google Fonts: Outfit for a modern, tech-forward look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for modern SVG icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="ph-fill ph-game-controller"></i>
+                <span>SB GANG</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="active">News</a>
+                <a href="index.html#gameplay">Gameplay</a>
+                <a href="guides.html">Guides</a>
+                <a href="combos.html">Combos</a>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn" aria-label="Search"><i class="ph ph-magnifying-glass"></i></button>
+                <div id="nav-user">
+                    <button class="btn-primary" id="open-login-btn">Login with Roblox</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Live Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker__item">🔴 LIVE: MAJOR UPDATE JUST DROPPED IN SORCERER BATTLEGROUNDS</div>
+            <div class="ticker__item">🔥 TRENDING: NEW EPIC CLIPS ADDED</div>
+            <div class="ticker__item">⚡ PRO TIPS: MASTER THE NEW COMBOS NOW</div>
+            <div class="ticker__item">🔴 LIVE: MAJOR UPDATE JUST DROPPED IN SORCERER BATTLEGROUNDS</div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+        <div class="hero-content">
+            <span class="badge">Trending Clip</span>
+            <h1 class="hero-title">SORCERER BATTLEGROUNDS <br> <span class="highlight">DOMINATION</span></h1>
+            <p class="hero-desc">Check out the most brutal combos and newest updates straight from Roblox's most intense
+                battleground experience. Featuring my legendary TikTok clips.</p>
+            <div class="hero-buttons">
+                <a href="#gameplay" class="btn-primary"><i class="ph ph-play-circle"></i> Watch Now</a>
+                <a href="#news" class="btn-secondary">Latest Updates</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Breaking News Section -->
+        <section id="news" class="section">
+            <div class="section-header">
+                <h2>Game <span class="highlight">Intelligence</span></h2>
+                <a href="#" class="view-all">View All News</a>
+            </div>
+
+            <div class="grid news-grid" id="news-grid">
+                <!-- News will be dynamically loaded via API -->
+                <p>Loading news from backend...</p>
+            </div>
+        </section>
+
+        <!-- Epic Gameplay Section -->
+        <section id="gameplay" class="section">
+            <div class="section-header">
+                <h2>My <span class="highlight">TikTok Gameplay</span></h2>
+            </div>
+
+            <div class="video-container"
+                style="max-width: 800px; margin: 0 auto; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-glow);">
+                <video controls width="100%"
+                    poster="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80">
+                    <source src="sorcerer_gameplay.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="ph-fill ph-game-controller"></i>
+                    <span>SB GANG</span>
+                </a>
+                <p>Delivering the cutting edge of Sorcerer Battlegrounds news and entertainment.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Categories</h4>
+                    <a href="#">Combos</a>
+                    <a href="#">Update Logs</a>
+                    <a href="#">Clans</a>
+                </div>
+                <div class="link-group">
+                    <h4>About</h4>
+                    <a href="#">My TikTok</a>
+                    <a href="#">Discord</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SB Gang. All rights reserved.</p>
+            <div class="socials">
+                <a href="#"><i class="ph-fill ph-tiktok-logo"></i></a>
+                <a href="#"><i class="ph-fill ph-youtube-logo"></i></a>
+                <a href="#"><i class="ph-fill ph-discord-logo"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="ph ph-arrow-up"></i>
+    </button>
+
+    <!-- Roblox Login Modal -->
+    <div id="roblox-modal"
+        style="display:none; position:fixed; z-index:9999; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center;">
+        <div
+            style="background:#111; padding:2.5rem; border-radius:var(--radius-lg); border:2px solid var(--accent-primary); width:90%; max-width:400px; text-align:center; box-shadow: 0 0 40px rgba(0, 229, 255, 0.2);">
+            <i class="ph-fill ph-user-circle"
+                style="font-size: 4rem; color: var(--accent-primary); margin-bottom:1rem;"></i>
+            <h2 style="color:var(--text-main); margin-bottom:1rem; font-size: 2rem;">Link Roblox</h2>
+            <p style="color:var(--text-muted); margin-bottom:1.5rem;">Enter your exact Roblox username to sync your
+                Sorcerer Battlegrounds stats.</p>
+            <input type="text" id="roblox-username-input" placeholder="Roblox Username"
+                style="width:100%; padding:15px; margin-bottom:1rem; border-radius:var(--radius-md); border:1px solid #444; background:#222; color:white; font-size:1.1rem; outline:none; text-align:center;">
+            <button id="roblox-login-submit" class="btn-primary"
+                style="width:100%; padding: 15px; font-size:1.1rem;">Sync Account</button>
+            <button id="roblox-login-close"
+                style="background:none; border:none; color:var(--text-muted); margin-top:1rem; cursor:pointer; text-decoration:underline;">Cancel</button>
+            <p id="roblox-error" style="color:var(--accent-secondary); margin-top:1rem; display:none;"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox - Authorize Application</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 24px;
+            letter-spacing: -1px;
+            margin-bottom: 2rem;
+        }
+
+        .logo span {
+            background: #000;
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .info {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+
+        .btn-confirm {
+            background: #00b06f;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .btn-cancel {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        /* Dark mode preference for Roblox site */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #111;
+                color: #f5f5f5;
+            }
+
+            .auth-container {
+                background: #222;
+                border-color: #333;
+            }
+
+            .logo {
+                color: #f5f5f5;
+            }
+
+            .logo span {
+                background: #fff;
+                color: #000;
+            }
+
+            .info,
+            .input-group label {
+                color: #aaa;
+            }
+
+            .input-group input {
+                background: #111;
+                border-color: #444;
+                color: #f5f5f5;
+            }
+
+            .btn-cancel {
+                background: #333;
+                color: #f5f5f5;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="logo"><span>R</span> Roblox</div>
+        <h2>Authorize NEXUS</h2>
+        <p class="info">"NEXUS" wants to access your Roblox account. It will be able to read your public profile
+            information.</p>
+
+        <div class="input-group">
+            <label for="rbx-user">Confirm your Roblox Username</label>
+            <input type="text" id="rbx-user" placeholder="Username">
+        </div>
+
+        <button id="auth-btn" class="btn btn-confirm">Authorize</button>
+        <button id="cancel-btn" class="btn btn-cancel">Cancel</button>
+        <p id="error-msg" style="color: red; font-size: 12px; margin-top: 10px; display: none;"></p>
+    </div>
+
+    <script>
+        document.getElementById('auth-btn').addEventListener('click', () => {
+            const username = document.getElementById('rbx-user').value.trim();
+            const errorMsg = document.getElementById('error-msg');
+            const btn = document.getElementById('auth-btn');
+
+            if (!username) {
+                errorMsg.textContent = "Please enter your username.";
+                errorMsg.style.display = "block";
+                return;
+            }
+
+            btn.textContent = "Waiting for app...";
+            errorMsg.style.display = "none";
+
+            setTimeout(() => {
+                const seededRandom = Math.abs(Math.sin(username.length)) * 10000;
+                const stats = {
+                    userId: Math.floor(Math.random() * 1000000),
+                    username: username,
+                    displayName: username,
+                    avatarUrl: "https://via.placeholder.com/150",
+                    kills: Math.floor(seededRandom),
+                    rank: "Special Grade"
+                };
+                localStorage.setItem('robloxStats', JSON.stringify(stats));
+                window.location.href = 'stats.html';
+            }, 800);
+        });
+
+        document.getElementById('cancel-btn').addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+
+</html>

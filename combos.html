@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Combos | SB GANG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .character-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: var(--transition);
+        }
+
+        .character-card:hover {
+            border-color: var(--accent-secondary);
+            box-shadow: 0 0 40px rgba(255, 0, 85, 0.15);
+        }
+
+        .character-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1.5rem;
+        }
+
+        .character-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-primary);
+            object-fit: cover;
+            box-shadow: 0 0 20px var(--accent-primary);
+        }
+
+        .character-name {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: var(--accent-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .skills-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .skill-box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            transition: var(--transition);
+        }
+
+        .skill-box:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-3px);
+        }
+
+        .skill-box h4 {
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .combo-video-wrapper {
+            margin-top: 2rem;
+        }
+
+        .combo-video-wrapper h3 {
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            color: var(--accent-secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" style="background: rgba(10, 10, 14, 0.95);">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-game-controller"></i>
+                <span>SB GANG</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">News</a>
+                <a href="index.html#gameplay">Gameplay</a>
+                <a href="guides.html">Guides</a>
+                <a href="combos.html" class="active">Combos</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" style="margin-top: 120px; min-height: 80vh;">
+        <div class="section-header"
+            style="display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto 3rem auto;">
+            <h2>Character <span class="highlight">Combos & Skills</span></h2>
+            <button id="awakenBtn"
+                style="padding: 12px 24px; background: linear-gradient(135deg, #ff0055, #aa00ff); border: none; color: white; font-weight: 900; font-size: 1.2rem; border-radius: var(--radius-md); cursor: pointer; text-transform: uppercase; box-shadow: 0 0 20px rgba(255,0,85,0.4); transition: var(--transition);">Awaken</button>
+        </div>
+
+        <!-- ITADORI YUJI SECTION -->
+        <article class="character-card">
+            <div class="character-header">
+                <!-- Placeholder for character image -->
+                <img src="yuji_1.jpg" alt="Yuji Itadori" class="character-avatar" id="yuji-avatar">
+                <div>
+                    <h2 class="character-name">Yuji Itadori</h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">Melee Brawler / Divergent Fist User</p>
+                </div>
+            </div>
+
+            <h3 class="skills-title"><i class="ph-fill ph-sword"></i> Core Skills</h3>
+            <div class="skills-grid" id="yuji-skills">
+                <div class="skill-box">
+                    <h4>Cranium Impact <span>(1)</span></h4>
+                    <p>Basic combo attacks ending with a heavy knockback.</p>
+                </div>
+                <div class="skill-box">
+                    <h4>Divergent Smash <span>(2)</span></h4>
+                    <p>A powerful punch with delayed secondary impact damage.</p>
+                </div>
+                <div class="skill-box">
+                    <h4>Black Flash <span>(3)</span></h4>
+                    <p>USE TWICE</p>
+                </div>
+                <div class="skill-box">
+                    <h4>Manji Kick <span>(4)</span></h4>
+                    <p>A sweeping lower body kick that breaks blocks.</p>
+                </div>
+            </div>
+
+            <div class="combo-video-wrapper">
+                <h3><i class="ph-fill ph-video-camera"></i> Itadori Combo Showcase</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-muted);">Replace the video below with your own
+                    recording!</p>
+
+                <div class="video-container" style="max-width: 900px; margin: 0;">
+                    <video controls width="100%"
+                        poster="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80">
+                        <source src="yuji.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </article>
+
+        <!-- GOJO SATORU SECTION -->
+        <article class="character-card">
+            <div class="character-header">
+                <img src="gojo_2.jpg" alt="Gojo Satoru" class="character-avatar" id="gojo-avatar"
+                    style="border-color: #aa00ff; box-shadow: 0 0 20px #aa00ff;">
+                <div>
+                    <h2 class="character-name"
+                        style="background: linear-gradient(135deg, #aa00ff 0%, #00e5ff 100%); background-clip: text; -webkit-background-clip: text;">
+                        Gojo Satoru</h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">Limitless User / The Strongest</p>
+                </div>
+            </div>
+
+            <h3 class="skills-title"><i class="ph-fill ph-magic-wand"></i> Core Skills</h3>
+            <div class="skills-grid" id="gojo-skills">
+                <div class="skill-box" style="border-color: rgba(170,0,255,0.3);">
+                    <h4 style="color: #aa00ff;">Infinity <span>(Passive/G)</span></h4>
+                    <p>Blocks all incoming attacks automatically until meter runs out.</p>
+                </div>
+                <div class="skill-box" style="border-color: rgba(170,0,255,0.3);">
+                    <h4 style="color: #aa00ff;">Lapse: Blue <span>(Q)</span></h4>
+                    <p>Creates a vacuum that pulls enemies towards the center.</p>
+                </div>
+                <div class="skill-box" style="border-color: rgba(170,0,255,0.3);">
+                    <h4 style="color: #aa00ff;">Reversal: Red <span>(E)</span></h4>
+                    <p>Explosive repelling force dealing massive AOE damage.</p>
+                </div>
+                <div class="skill-box" style="border-color: rgba(170,0,255,0.3);">
+                    <h4 style="color: #aa00ff;">Hollow Purple <span>(R)</span></h4>
+                    <p>Erases everything in its path. Ultimate unblockable attack.</p>
+                </div>
+            </div>
+
+            <div class="combo-video-wrapper">
+                <h3 style="color: #aa00ff;"><i class="ph-fill ph-video-camera"></i> Gojo Combo Showcase</h3>
+                <div class="video-container"
+                    style="max-width: 900px; margin: 0; border-color: rgba(170,0,255,0.3); box-shadow: 0 0 30px rgba(170,0,255,0.2);">
+                    <video controls width="100%"
+                        poster="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80">
+                        <source src="gojo.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: 0;">
+        <div class="footer-bottom">
+            <p>&copy; 2026 SB Gang.</p>
+        </div>
+    </footer>
+    <script>
+        const awakenBtn = document.getElementById('awakenBtn');
+        const yujiAvatar = document.getElementById('yuji-avatar');
+        const gojoAvatar = document.getElementById('gojo-avatar');
+        const yujiSkills = document.getElementById('yuji-skills');
+        const gojoSkills = document.getElementById('gojo-skills');
+
+        const yujiVideoWrapper = yujiAvatar.parentElement.parentElement.querySelector('.combo-video-wrapper');
+        const gojoVideoWrapper = gojoAvatar.parentElement.parentElement.querySelector('.combo-video-wrapper');
+
+        let isAwakened = false;
+
+        const baseYujiSkills = yujiSkills.innerHTML;
+        const baseYujiAvatar = "yuji_1.jpg";
+
+        const awakYujiSkills = `
+            <div class="skill-box">
+                <h4>Dismantle <span>(1)</span></h4>
+                <p>Swift, invisible slash attacks.</p>
+            </div>
+            <div class="skill-box">
+                <h4>Cleave <span>(2)</span></h4>
+                <p>Heavy slice that adjusts to target's toughness.</p>
+            </div>
+            <div class="skill-box">
+                <h4>Flame Arrow <span>(3)</span></h4>
+                <p>High explosive AOE fire attack.</p>
+            </div>
+            <div class="skill-box">
+                <h4>Malevolent Shrine <span>(4)</span></h4>
+                <p>Domain Expansion: Relentless slashing inside radius.</p>
+            </div>
+        `;
+        const awakYujiAvatar = "yuji_2.jpg";
+
+        const baseGojoSkills = gojoSkills.innerHTML;
+        const baseGojoAvatar = "gojo_2.jpg";
+
+        const awakGojoSkills = `
+            <div class="skill-box" style="border-color: rgba(170,0,255,0.3);">
+                <h4 style="color: #aa00ff;">Lapse: Blue Maximum <span>(1)</span></h4>
+                <p>A giant orb of vacuum drawing everything in.</p>
+            </div>
+            <div class="skill-box" style="border-color: rgba(170,0,255,0.3);">
+                <h4 style="color: #aa00ff;">Reversal: Red <span>(2)</span></h4>
+                <p>Fires a powerful repelling sphere.</p>
+            </div>
+            <div class="skill-box" style="border-color: rgba(170,0,255,0.3);">
+                <h4 style="color: #aa00ff;">Hollow Purple <span>(3)</span></h4>
+                <p>Erases all matter in its path instantly.</p>
+            </div>
+            <div class="skill-box" style="border-color: rgba(170,0,255,0.3);">
+                <h4 style="color: #aa00ff;">Unlimited Void <span>(4)</span></h4>
+                <p>Domain Expansion: Overwhelms targets with infinite information.</p>
+            </div>
+        `;
+        const awakGojoAvatar = "gojo_1.jpg";
+
+        awakenBtn.addEventListener('click', () => {
+            isAwakened = !isAwakened;
+            if (isAwakened) {
+                yujiAvatar.src = awakYujiAvatar;
+                yujiSkills.innerHTML = awakYujiSkills;
+                yujiAvatar.parentElement.parentElement.querySelector('.character-name').textContent = "Ryomen Sukuna";
+
+                gojoAvatar.src = awakGojoAvatar;
+                gojoSkills.innerHTML = awakGojoSkills;
+                gojoAvatar.parentElement.parentElement.querySelector('.character-name').textContent = "Awakened Gojo";
+
+                awakenBtn.textContent = 'DEACTIVATE AWAKENING';
+                awakenBtn.style.boxShadow = '0 0 30px rgba(170,0,255,0.8)';
+                document.body.style.transition = '0.5s';
+                document.body.style.background = '#0a0a0e radial-gradient(circle at center, #2e0017 0%, transparent 60%)';
+
+                yujiVideoWrapper.style.display = 'none';
+                gojoVideoWrapper.style.display = 'none';
+            } else {
+                yujiAvatar.src = baseYujiAvatar;
+                yujiSkills.innerHTML = baseYujiSkills;
+                yujiAvatar.parentElement.parentElement.querySelector('.character-name').textContent = "Yuji Itadori";
+
+                gojoAvatar.src = baseGojoAvatar;
+                gojoSkills.innerHTML = baseGojoSkills;
+                gojoAvatar.parentElement.parentElement.querySelector('.character-name').textContent = "Gojo Satoru";
+
+                awakenBtn.textContent = 'AWAKEN';
+                awakenBtn.style.boxShadow = '0 0 20px rgba(255,0,85,0.4)';
+                document.body.style.background = 'var(--bg-main)';
+
+                yujiVideoWrapper.style.display = 'block';
+                gojoVideoWrapper.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>
